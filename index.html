@@ -255,10 +255,14 @@ nav .stamp{width:54px;margin:0}
 .order input,.order select,.order textarea{font:16px "Readex Pro",sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid #6e5a4c;background:#1f150f;color:var(--beige);width:100%}
 .order input:focus,.order select:focus,.order textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px color-mix(in oklab,var(--sky) 30%,transparent)}
 .order textarea{resize:vertical}
+.order .lb{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.order .lb .en{font:500 12.5px "Readex Pro",sans-serif;color:#9c8a78;letter-spacing:.01em}
+.contact .en-sub{color:#9c8a78;font:500 15px "Readex Pro",sans-serif;margin-top:6px}
+
 .order .btn{justify-self:center;margin-top:6px;cursor:pointer}
 .order .btn[disabled]{opacity:.6;cursor:wait}
 .order .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0}
-.order .msg{min-height:1.4em;text-align:center;margin:0;color:var(--sky)}
+.order .msg{min-height:1.4em;white-space:pre-line;text-align:center;margin:0;color:var(--sky)}
 .order .msg.err{color:#f0a37c}
 .alt{margin-top:22px;color:#cbbba5;font-size:15px}
 .mail-s{color:var(--beige);direction:ltr;display:inline-block;overflow-wrap:anywhere}
@@ -266,6 +270,16 @@ nav .stamp{width:54px;margin:0}
 .wide.big .media{grid-row:1/span 3;align-self:start}
 .wide.big h3{font-size:26px;align-self:end}
 @media(max-width:700px){.wide.big{grid-template-columns:minmax(0,1fr)}.wide.big .media{grid-row:auto}}
+
+/* english strip for international visitors */
+.en-strip{background:#20150f;color:var(--beige);border-bottom:1px solid rgba(124,196,240,.22)}
+.en-strip .in{display:flex;align-items:center;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;padding-block:14px;font-family:"Readex Pro",sans-serif}
+.en-strip .en-t{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+.en-strip b{color:var(--sky);font-weight:600;font-size:17px;letter-spacing:0}
+.en-strip span{color:#cbbba5;font-size:14px}
+.en-strip a{flex:none;text-decoration:none;color:var(--sky);border:1px solid rgba(124,196,240,.55);border-radius:999px;padding:5px 16px;font-size:14px;font-weight:500;transition:background .2s,color .2s}
+.en-strip a:hover,.en-strip a:focus-visible{background:var(--sky);color:var(--esp)}
+@media (max-width:640px){.en-strip .in{padding-block:12px}.en-strip b{font-size:15px}.en-strip span{font-size:13px}}
 </style>
 </head>
 <body>
@@ -280,6 +294,11 @@ nav .stamp{width:54px;margin:0}
 <g class="lg-pl"><path d="M376.2 360.2 Q376.2 351.0 384.5 355.6 L429.1 379.4 Q435.6 384 429.1 388.6 L384.5 412.4 Q376.2 417.0 376.2 407.8 Z" fill="#7cc4f0"/></g></g></svg></div><a class="t" href="#top">نعيم <span>ستوديو</span></a></div>
   <ul><li><a href="#services">الخدمات</a></li><li><a href="#work">الأعمال</a></li><li><a href="#web">المواقع</a></li><li><a href="#prices">الأسعار</a></li><li><a href="#contact">تواصل</a></li></ul>
 </div></nav>
+<aside class="en-strip" lang="en" dir="ltr" aria-label="English summary"><div class="in">
+  <p class="en-t"><b>🌍 Arabic Whiteboard Videos for Your Brand</b><span>Reach Arabic-speaking audiences: script, Arabic voiceover and animation.</span></p>
+  <a href="#contact">Contact me &rarr;</a>
+</div></aside>
+
 
 <header class="hero" id="top" style="--bot:var(--m-db)"><div class="board" aria-hidden="true"></div><div class="in">
   <div>
@@ -388,19 +407,20 @@ nav .stamp{width:54px;margin:0}
 <circle class="lg-rip" cx="400" cy="384" r="60" fill="none" stroke="#7cc4f0" stroke-width="6"/><circle class="lg-rip lg-rip2" cx="400" cy="384" r="60" fill="none" stroke="#7cc4f0" stroke-width="4"/>
 <g class="lg-pl"><path d="M376.2 360.2 Q376.2 351.0 384.5 355.6 L429.1 379.4 Q435.6 384 429.1 388.6 L384.5 412.4 Q376.2 417.0 376.2 407.8 Z" fill="#7cc4f0"/></g></g></svg></div>
   <h2>لديك فكرة تريد شرحها؟</h2>
+  <p class="en-sub" lang="en" dir="ltr">Have an idea to explain? Fill in the form in Arabic or English.</p>
   <p class="intro">عبّئ النموذج، يوصلني طلبك على الإيميل وأرد عليك في اليوم نفسه.</p>
   <form class="order" id="order" action="https://api.web3forms.com/submit" method="POST" novalidate>
     <input type="hidden" name="access_key" value="5f8b058f-261b-49ad-ba6d-2ce5f2b421d0">
     <input type="hidden" name="subject" value="طلب جديد من موقع نعيم ستوديو">
     <input type="hidden" name="from_name" value="موقع نعيم ستوديو">
     <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="f2"><label>الاسم<input id="f-name" name="Name" required autocomplete="name"></label>
-    <label>إيميل أو رقم للرد عليك<input id="f-reply" name="Reply to" required></label></div>
-    <div class="f2"><label>نوع الخدمة<select id="f-type" name="Service"><option>فيديو وايت بورد كامل</option><option>تأليف قصة أو سكربت</option><option>تعليق صوتي</option><option>تصميم موقع</option></select></label>
-    <label>المدة<select id="f-len" name="Length"><option>حتى 30 ثانية</option><option selected>حتى 60 ثانية</option><option>حتى 90 ثانية</option><option>غير محددة</option></select></label></div>
-    <label>موعد التسليم المطلوب<input id="f-date" name="Deadline" placeholder="مثلًا: خلال أسبوع"></label>
-    <label>فكرتك باختصار<textarea id="f-idea" name="Idea" rows="4" required></textarea></label>
-    <button class="btn solid" type="submit">أرسل الطلب</button>
+    <div class="f2"><label><span class="lb">الاسم <small class="en" lang="en" dir="ltr">Name</small></span><input id="f-name" name="Name" required autocomplete="name"></label>
+    <label><span class="lb">إيميل أو رقم للرد عليك <small class="en" lang="en" dir="ltr">Email or phone</small></span><input id="f-reply" name="Reply to" required></label></div>
+    <div class="f2"><label><span class="lb">نوع الخدمة <small class="en" lang="en" dir="ltr">Service</small></span><select id="f-type" name="Service"><option>فيديو وايت بورد · ⁦Whiteboard video⁩</option><option>تأليف قصة أو سكربت · ⁦Story or script⁩</option><option>تعليق صوتي · ⁦Voiceover⁩</option><option>تصميم موقع · ⁦Website⁩</option></select></label>
+    <label><span class="lb">المدة <small class="en" lang="en" dir="ltr">Length</small></span><select id="f-len" name="Length"><option>حتى 30 ثانية · ⁦up to 30 s⁩</option><option selected>حتى 60 ثانية · ⁦up to 60 s⁩</option><option>حتى 90 ثانية · ⁦up to 90 s⁩</option><option>غير محددة · ⁦Not sure⁩</option></select></label></div>
+    <label><span class="lb">موعد التسليم المطلوب <small class="en" lang="en" dir="ltr">Deadline</small></span><input id="f-date" name="Deadline" placeholder="مثلًا: خلال أسبوع · ⁦e.g. within a week⁩"></label>
+    <label><span class="lb">فكرتك باختصار <small class="en" lang="en" dir="ltr">Your idea, briefly</small></span><textarea id="f-idea" name="Idea" rows="4" required></textarea></label>
+    <button class="btn solid" type="submit">أرسل الطلب · <span lang="en" dir="ltr">Send</span></button>
     <p class="msg" id="f-msg" role="status" aria-live="polite"></p>
   </form>
   <p class="alt">أو راسلني مباشرة: <a class="mail-s" translate="no" href="mailto:nnaeemstudio8@gmail.com">nnaeemstudio8@gmail.com</a></p>
@@ -465,15 +485,15 @@ const mail=()=>{const body=['الاسم: '+val('f-name'),'للرد: '+val('f-rep
  return 'mailto:'+TO+'?subject='+encodeURIComponent('طلب جديد من موقع نعيم ستوديو')+'&body='+encodeURIComponent(body)};
 f.addEventListener('submit',async e=>{e.preventDefault();
  const need=['f-name','f-reply','f-idea'].map(i=>document.getElementById(i)).filter(x=>!x.value.trim());
- if(need.length){m.className='msg err';m.textContent='عبّئ الاسم وطريقة الرد والفكرة من فضلك.';need[0].focus();return}
- b.disabled=true;m.className='msg';m.textContent='جاري الإرسال…';
+ if(need.length){m.className='msg err';m.textContent='عبّئ الاسم وطريقة الرد والفكرة من فضلك.\n⁦Please fill in your name, contact and idea.⁩';need[0].focus();return}
+ b.disabled=true;m.className='msg';m.textContent='جاري الإرسال…\n⁦Sending…⁩';
  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f),signal:ac.signal});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||j.success!==true)throw 0;
-  f.reset();m.textContent='وصل طلبك ✓ نرد عليك في أقرب وقت.'}
- catch(_){const u=mail();m.className='msg err';m.innerHTML='';m.append('الإرسال المباشر ما نجحش. ');
-  const a=document.createElement('a');a.href=u;a.textContent='اضغط هنا وأرسل طلبك بالإيميل، مكتوب جاهز';a.style.color='var(--sky)';m.append(a);location.href=u}
+  f.reset();m.textContent='وصل طلبك ✓ نرد عليك في أقرب وقت.\n⁦Received ✓ I will reply soon.⁩'}
+ catch(_){const u=mail();m.className='msg err';m.innerHTML='';m.append('الإرسال المباشر ما نجحش. '+'⁦Sending failed.⁩'+'\n');
+  const a=document.createElement('a');a.href=u;a.textContent='اضغط هنا وأرسل طلبك بالإيميل، مكتوب جاهز · ⁦Click here to send it by email⁩';a.style.color='var(--sky)';m.append(a);location.href=u}
  finally{clearTimeout(tm);b.disabled=false}});}
 </script></body>
 </html>
