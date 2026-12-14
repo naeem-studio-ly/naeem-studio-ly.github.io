@@ -453,16 +453,21 @@ const press=()=>{go();snd()};s.addEventListener('click',press);s.addEventListene
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)if(s.closest('nav'))setInterval(()=>{if(!document.hidden)go()},7000)}})
 </script>
 <script>
-{const f=document.getElementById('order'),m=document.getElementById('f-msg'),b=f.querySelector('button');
+{const f=document.getElementById('order'),m=document.getElementById('f-msg'),b=f.querySelector('button'),TO='nnaeemstudio8@gmail.com';
+const val=i=>document.getElementById(i).value.trim();
+const mail=()=>{const body=['الاسم: '+val('f-name'),'للرد: '+val('f-reply'),'الخدمة: '+val('f-type'),'المدة: '+val('f-len'),'موعد التسليم: '+val('f-date'),'','الفكرة:',val('f-idea')].join('\n');
+ return 'mailto:'+TO+'?subject='+encodeURIComponent('طلب جديد من موقع نعيم ستوديو')+'&body='+encodeURIComponent(body)};
 f.addEventListener('submit',async e=>{e.preventDefault();
  const need=['f-name','f-reply','f-idea'].map(i=>document.getElementById(i)).filter(x=>!x.value.trim());
  if(need.length){m.className='msg err';m.textContent='عبّئ الاسم وطريقة الرد والفكرة من فضلك.';need[0].focus();return}
  b.disabled=true;m.className='msg';m.textContent='جاري الإرسال…';
- try{const r=await fetch('https://formsubmit.co/ajax/nnaeemstudio8@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
+ try{const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f),signal:ac.signal});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||j.success==='false'||j.success===false)throw 0;
   f.reset();m.textContent='وصل طلبك ✓ نرد عليك في أقرب وقت.'}
- catch(_){m.className='msg err';m.textContent='ما وصلش الطلب. راسلني على الإيميل تحت.'}
- b.disabled=false});}
+ catch(_){const u=mail();m.className='msg err';m.innerHTML='';m.append('الإرسال المباشر ما نجحش. ');
+  const a=document.createElement('a');a.href=u;a.textContent='اضغط هنا وأرسل طلبك بالإيميل، مكتوب جاهز';a.style.color='var(--sky)';m.append(a);location.href=u}
+ finally{clearTimeout(tm);b.disabled=false}});}
 </script></body>
 </html>
