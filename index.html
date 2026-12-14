@@ -384,10 +384,11 @@ nav .stamp{width:54px;margin:0}
 <g class="lg-pl"><path d="M376.2 360.2 Q376.2 351.0 384.5 355.6 L429.1 379.4 Q435.6 384 429.1 388.6 L384.5 412.4 Q376.2 417.0 376.2 407.8 Z" fill="#7cc4f0"/></g></g></svg></div>
   <h2>لديك فكرة تريد شرحها؟</h2>
   <p class="intro">عبّئ النموذج، يوصلني طلبك على الإيميل وأرد عليك في اليوم نفسه.</p>
-  <form class="order" id="order" action="https://formsubmit.co/nnaeemstudio8@gmail.com" method="POST" novalidate>
-    <input type="hidden" name="_subject" value="طلب جديد من موقع نعيم ستوديو">
-    <input type="hidden" name="_template" value="table">
-    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <form class="order" id="order" action="https://api.web3forms.com/submit" method="POST" novalidate>
+    <input type="hidden" name="access_key" value="5f8b058f-261b-49ad-ba6d-2ce5f2b421d0">
+    <input type="hidden" name="subject" value="طلب جديد من موقع نعيم ستوديو">
+    <input type="hidden" name="from_name" value="موقع نعيم ستوديو">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="f2"><label>الاسم<input id="f-name" name="الاسم" required autocomplete="name"></label>
     <label>إيميل أو رقم للرد عليك<input id="f-reply" name="للرد" required></label></div>
     <div class="f2"><label>نوع الخدمة<select id="f-type" name="الخدمة"><option>فيديو وايت بورد كامل</option><option>تأليف قصة أو سكربت</option><option>تعليق صوتي</option><option>تصميم موقع</option></select></label>
@@ -462,9 +463,9 @@ f.addEventListener('submit',async e=>{e.preventDefault();
  if(need.length){m.className='msg err';m.textContent='عبّئ الاسم وطريقة الرد والفكرة من فضلك.';need[0].focus();return}
  b.disabled=true;m.className='msg';m.textContent='جاري الإرسال…';
  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
- try{const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f),signal:ac.signal});
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f),signal:ac.signal});
   const j=await r.json().catch(()=>({}));
-  if(!r.ok||j.success==='false'||j.success===false)throw 0;
+  if(!r.ok||j.success!==true)throw 0;
   f.reset();m.textContent='وصل طلبك ✓ نرد عليك في أقرب وقت.'}
  catch(_){const u=mail();m.className='msg err';m.innerHTML='';m.append('الإرسال المباشر ما نجحش. ');
   const a=document.createElement('a');a.href=u;a.textContent='اضغط هنا وأرسل طلبك بالإيميل، مكتوب جاهز';a.style.color='var(--sky)';m.append(a);location.href=u}
