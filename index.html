@@ -266,6 +266,23 @@ nav .stamp{width:54px;margin:0}
 .wide.big .media{grid-row:1/span 3;align-self:start}
 .wide.big h3{font-size:26px;align-self:end}
 @media(max-width:700px){.wide.big{grid-template-columns:minmax(0,1fr)}.wide.big .media{grid-row:auto}}
+
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,5vw,72px);align-items:start}
+.about .lead{font-size:19px;margin-top:18px;color:var(--ink)}
+.about p{color:var(--mute);margin-top:12px}
+.about .more{color:var(--skyd)}
+.why{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.why li{border-top:2px solid var(--esp);padding-top:14px;color:var(--mute);font-size:15px}
+.why b{display:block;font:600 18px/1.4 "Readex Pro",sans-serif;color:var(--ink);margin-bottom:4px}
+footer .foot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.7fr);gap:32px;padding-block:40px 28px}
+footer .fb b{font:700 22px "Readex Pro",sans-serif;color:var(--beige)}
+footer .fb p{margin:8px 0 10px;max-width:30em;color:#b7a593;font-size:15px;line-height:1.7}
+footer .fc{display:flex;flex-direction:column;gap:8px}
+footer .fc h4{margin:0 0 4px;font:600 15px "Readex Pro",sans-serif;color:var(--beige)}
+footer .fc a{color:#cbbba5;font-size:15px}
+footer .fc a:hover,footer .fc a:focus-visible{color:var(--sky)}
+footer .fbot{border-top:1px solid rgba(238,227,209,.12);padding-block:16px 6px;font-size:13px;color:#8d7b6b;display:block;min-height:0}
+@media (max-width:760px){.about{grid-template-columns:minmax(0,1fr)}footer .foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .fb{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -376,12 +393,20 @@ nav .stamp{width:54px;margin:0}
   <p class="extra">خدمات جانبية: تأليف قصة أو سكربت من 5 دولار، وتعليق صوتي من 5 دولار لكل 30 ثانية.</p>
 </div></section>
 
-<section class="band blend" style="--top:var(--m-pb);--bot:var(--m-bd)"><div class="in info">
+<section class="band blend" style="--top:var(--m-pb);--bot:var(--m-pb)"><div class="in info">
   <div><h3>أحتاج منك</h3><ul><li>الفكرة أو النص إن وُجد</li><li>الجمهور المستهدف ومكان النشر</li><li>المدة والمقاس</li><li>شعارك وألوانك (اختياري)</li></ul></div>
   <div><h3>معلومات مهمة</h3><ul><li>التعليق الصوتي مولَّد بالذكاء الاصطناعي ومراجَع يدويًا</li><li>لا موسيقى، فقط مؤثرات صوتية حرة الاستخدام</li><li>الفيديو ملكك بالكامل بعد التسليم</li></ul></div>
 </div></section>
 
-<section class="band dark contact blend" id="contact" style="--top:var(--m-bd);--bot:var(--m-df)"><div class="in">
+<section class="band paper blend" id="about" style="--top:var(--m-pb);--bot:var(--m-dp)"><div class="in about">
+  <div><h2>من نحن</h2>
+  <p class="lead">«نعيم ستوديو» استوديو عربي مستقل متخصص في فيديوهات الوايت بورد القصيرة. بدأت الحكاية من قناة يوتيوب تعليمية، «مرّن عقلك مع المحقق تميم»، نحوّل فيها الأفكار المعقدة إلى رسم بسيط وقصة يفهمها الجميع.</p>
+  <p>واليوم نضع هذه الخبرة في خدمة المشاريع ومراكز التدريب وصنّاع المحتوى: فيديو واضح يشرح فكرتك، بلغة جمهورك، وبتكلفة تناسب البدايات.</p>
+  <a class="more" href="https://www.youtube.com/@Bliss.of.Awareness" target="_blank" rel="noopener">شاهد قناتنا على يوتيوب</a></div>
+  <ul class="why"><li><b>مكتوب لمشروعك</b>كل سكربت يُكتب من الصفر لفكرتك، بلا قوالب جاهزة.</li><li><b>موافقتك في كل خطوة</b>تقرأ السكربت وتسمع الصوت قبل أن يبدأ الرسم.</li><li><b>بلا مشاكل حقوق</b>مؤثرات صوتية حرة الاستخدام، والفيديو ملكك بالكامل بعد التسليم.</li></ul>
+</div></section>
+
+<section class="band dark contact blend" id="contact" style="--top:var(--m-dp);--bot:var(--m-df)"><div class="in">
   <div class="stamp stamp-end" role="button" tabindex="0" title="اضغط ▶" aria-label="تشغيل حركة الشعار مع الصوت"><svg class="lg lg-late" viewBox="0 0 800 800" role="img" aria-label="شعار نعيم ستوديو"><defs><mask id="lgm2"><path class="lg-mk" d="M314 318 V410 A86 86 0 0 0 486 410 V318" fill="none" stroke="#fff" stroke-width="80" stroke-linecap="round"/></mask></defs>
 <g class="lg-all"><circle class="lg-c1" cx="400" cy="400" r="330" fill="none" stroke="#7cc4f0" stroke-width="9" transform="rotate(-90 400 400)"/>
 <circle class="lg-c2" cx="400" cy="400" r="212" fill="none" stroke="#7cc4f0" stroke-width="4" opacity=".6" transform="rotate(-90 400 400)"/>
@@ -407,7 +432,11 @@ nav .stamp{width:54px;margin:0}
   <p class="alt">أو راسلني مباشرة: <a class="mail-s" translate="no" href="mailto:nnaeemstudio8@gmail.com">nnaeemstudio8@gmail.com</a></p>
 </div></section>
 
-<footer style="--top:var(--m-df)"><div class="in fin"><span translate="no">نعيم ستوديو</span><span>فيديو وايت بورد · قصص وسكربتات · تعليق صوتي · مواقع</span><a href="mailto:nnaeemstudio8@gmail.com" translate="no">nnaeemstudio8@gmail.com</a></div></footer>
+<footer style="--top:var(--m-df)"><div class="in foot">
+  <div class="fb"><b translate="no">نعيم ستوديو</b><p>فيديوهات وايت بورد عربية تشرح فكرتك بوضوح، مع قصص وسكربتات وتعليق صوتي ومواقع إلكترونية.</p><a href="mailto:nnaeemstudio8@gmail.com" translate="no">nnaeemstudio8@gmail.com</a></div>
+  <div class="fc" role="navigation" aria-label="روابط الموقع"><h4>الموقع</h4><a href="#services">الخدمات</a><a href="#work">الأعمال</a><a href="#prices">الأسعار</a><a href="#contact">اطلب فيديو</a></div>
+  <div class="fc" role="navigation" aria-label="معلومات"><h4>معلومات</h4><a href="#about">من نحن</a><a href="privacy.html">سياسة الخصوصية</a><a href="https://www.youtube.com/@Bliss.of.Awareness" target="_blank" rel="noopener">قناتنا على يوتيوب</a></div>
+</div><div class="in fbot">© 2026 <span translate="no">نعيم ستوديو</span>. جميع الحقوق محفوظة.</div></footer>
 <script>
 {const d=document.documentElement;d.classList.add('js');
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
